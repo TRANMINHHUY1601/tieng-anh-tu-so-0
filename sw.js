@@ -1,4 +1,4 @@
-const CACHE='tienganh0-v1.3.2',ACACHE='tienganh0-audio',AUDVER='19d66e0c';
+const CACHE='tienganh0-v1.3.3',ACACHE='tienganh0-audio',AUDVER='19d66e0c';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==ACACHE).map(k=>caches.delete(k))))
